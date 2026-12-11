@@ -68,15 +68,6 @@
 
   function onMarkReady() {
     if (started) return;
-    if (mark && mark.naturalWidth) {
-      const clean = knockoutBlack(mark);
-      if (clean && clean !== src) {
-        src = clean;
-        mark.src = clean;
-        if (face) face.style.setProperty("--qzi-logo-mask", `url("${clean}")`);
-        splash.style.setProperty("--qzi-logo-mask", `url("${clean}")`);
-      }
-    }
     begin();
   }
 
@@ -87,32 +78,6 @@
     if (!reduced()) setupCanvas();
     start = performance.now();
     raf = requestAnimationFrame(tick);
-  }
-
-  function knockoutBlack(img) {
-    try {
-      const w = img.naturalWidth || img.width;
-      const h = img.naturalHeight || img.height;
-      if (!w || !h) return img.src;
-      const c = document.createElement("canvas");
-      c.width = w;
-      c.height = h;
-      const ctx = c.getContext("2d", { willReadFrequently: true });
-      if (!ctx) return img.src;
-      ctx.drawImage(img, 0, 0);
-      const imageData = ctx.getImageData(0, 0, w, h);
-      const d = imageData.data;
-      for (let i = 0; i < d.length; i += 4) {
-        const r = d[i], g = d[i + 1], b = d[i + 2], a = d[i + 3];
-        const max = Math.max(r, g, b);
-        if (max < 20) d[i + 3] = 0;
-        else if (max < 46) d[i + 3] = Math.round(a * ((max - 20) / 26));
-      }
-      ctx.putImageData(imageData, 0, 0);
-      return c.toDataURL("image/png");
-    } catch (_) {
-      return img.src;
-    }
   }
 
   function buildExtrusion() {

@@ -143,7 +143,7 @@ html.qzi-splash-skip .qzi-splash{display:none !important}
   position:relative;
   transform:translateZ(1.2px);
   transform-style:preserve-3d;
-  aspect-ratio:532 / 319;
+  aspect-ratio:1024 / 613;
   filter:
     drop-shadow(0 0 0.6px rgba(199,155,114,.7))
     drop-shadow(0 1px 0 rgba(122,28,40,.18))
