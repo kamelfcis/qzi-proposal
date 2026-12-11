@@ -1,0 +1,12 @@
+.env
+.env.*
+.vercel
+*.log
+_extract.py
+_extract2.py
+_extract3.py
+_patch_pricing.py
+_verify.py
+_script_extract.js
+_pricing_extract.html
+_scope_extract.txt

@@ -1,0 +1,216 @@
+/* QZI cinematic 3D on-splash — scoped, does not restyle the proposal */
+
+html.qzi-splash-lock,
+html.qzi-splash-lock body{
+  overflow:hidden !important;
+  overscroll-behavior:none;
+}
+html.qzi-splash-skip .qzi-splash{display:none !important}
+
+.qzi-splash{
+  position:fixed;
+  inset:0;
+  z-index:12000;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  isolation:isolate;
+  color:#fff8f0;
+  background:
+    radial-gradient(ellipse at 50% 38%, #4a1620 0%, transparent 46%),
+    radial-gradient(ellipse at 12% 88%, #5c2a184d 0%, transparent 42%),
+    radial-gradient(ellipse at 88% 12%, #9a203233 0%, transparent 40%),
+    linear-gradient(168deg, #16090c 0%, #1c0d12 42%, #0b0708 100%);
+  -webkit-tap-highlight-color:transparent;
+  cursor:pointer;
+}
+.qzi-splash::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.22;
+  background-image:
+    linear-gradient(to right, rgba(197,31,53,.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(197,31,53,.18) 1px, transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(ellipse at 50% 45%, #000 18%, transparent 72%);
+}
+.qzi-splash::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 120%, rgba(0,0,0,.72), transparent 55%),
+    radial-gradient(ellipse at 50% -10%, rgba(199,155,114,.1), transparent 42%),
+    linear-gradient(to bottom, rgba(0,0,0,.28), transparent 18%, transparent 78%, rgba(0,0,0,.55));
+}
+
+.qzi-splash-fx{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:1;
+}
+
+.qzi-splash-glow{
+  position:absolute;
+  left:50%;
+  top:54%;
+  width:min(72vw, 560px);
+  height:120px;
+  transform:translate(-50%, 28px);
+  background:radial-gradient(ellipse, rgba(197,31,53,.5) 0%, rgba(199,155,114,.16) 42%, transparent 72%);
+  filter:blur(22px);
+  pointer-events:none;
+  z-index:1;
+}
+
+.qzi-splash-stage{
+  position:relative;
+  z-index:2;
+  perspective:1100px;
+  perspective-origin:50% 46%;
+  width:min(82vw, 540px);
+  pointer-events:none;
+}
+
+.qzi-splash-logo3d{
+  position:relative;
+  transform-style:preserve-3d;
+  will-change:transform, opacity;
+  opacity:0;
+}
+
+.qzi-splash-stack{
+  position:absolute;
+  inset:0;
+  transform-style:preserve-3d;
+  pointer-events:none;
+}
+
+.qzi-splash-layer{
+  position:absolute;
+  left:0;
+  top:0;
+  width:100%;
+  height:auto;
+  display:block;
+  transform-style:preserve-3d;
+  pointer-events:none;
+  user-select:none;
+}
+
+.qzi-splash-face{
+  position:relative;
+  transform:translateZ(1.5px);
+  transform-style:preserve-3d;
+  aspect-ratio:532 / 319;
+}
+
+.qzi-splash-mark{
+  position:relative;
+  z-index:2;
+  width:100%;
+  height:auto;
+  display:block;
+  filter:drop-shadow(0 22px 36px rgba(40,6,12,.45));
+  user-select:none;
+}
+
+.qzi-splash-face::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:3;
+  pointer-events:none;
+  background:linear-gradient(142deg, rgba(255,248,240,.34) 0%, transparent 44%, rgba(199,155,114,.08) 100%);
+  mix-blend-mode:soft-light;
+  -webkit-mask-image:url("qzi-logo.png");
+  mask-image:url("qzi-logo.png");
+  -webkit-mask-size:contain;
+  mask-size:contain;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+  -webkit-mask-position:center;
+  mask-position:center;
+}
+
+.qzi-splash-foil{
+  position:absolute;
+  inset:-8%;
+  z-index:4;
+  pointer-events:none;
+  background:linear-gradient(
+    108deg,
+    transparent 32%,
+    rgba(255,244,220,.0) 40%,
+    rgba(255,236,210,.55) 49%,
+    rgba(199,155,114,.42) 52%,
+    transparent 64%
+  );
+  transform:translate3d(var(--qzi-foil, -78%), 0, 2px);
+  mix-blend-mode:overlay;
+  -webkit-mask-image:url("qzi-logo.png");
+  mask-image:url("qzi-logo.png");
+  -webkit-mask-size:contain;
+  mask-size:contain;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+  -webkit-mask-position:center;
+  mask-position:center;
+}
+
+.qzi-splash-skip{
+  position:absolute;
+  z-index:3;
+  bottom:max(18px, env(safe-area-inset-bottom));
+  left:50%;
+  transform:translateX(-50%);
+  margin:0;
+  padding:12px 18px;
+  border:0;
+  background:transparent;
+  color:#c79b72;
+  font:700 10px/1 Tahoma, Arial, sans-serif;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  opacity:.58;
+  cursor:pointer;
+  direction:ltr;
+}
+.qzi-splash-skip:hover,
+.qzi-splash-skip:focus-visible{
+  opacity:1;
+  color:#f3e0c8;
+}
+.qzi-splash-skip:focus-visible{
+  outline:2px solid #c79b72;
+  outline-offset:4px;
+}
+
+@media(max-width:650px){
+  .qzi-splash-stage{width:min(88vw, 440px)}
+  .qzi-splash-glow{width:min(90vw, 420px); height:88px}
+  .qzi-splash-skip{font-size:9px; letter-spacing:.16em}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .qzi-splash-fx,
+  .qzi-splash-stack,
+  .qzi-splash-foil,
+  .qzi-splash-glow,
+  .qzi-splash::before{display:none !important}
+  .qzi-splash-stage{perspective:none}
+  .qzi-splash-logo3d,
+  .qzi-splash-face{transform:none !important; will-change:opacity}
+}
+
+@media print{
+  .qzi-splash{display:none !important}
+  html.qzi-splash-lock,
+  html.qzi-splash-lock body{overflow:visible !important; height:auto}
+}
